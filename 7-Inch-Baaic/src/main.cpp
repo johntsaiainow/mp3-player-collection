@@ -17,6 +17,8 @@
 #include <SD.h>
 #include <FS.h>
 #include <Audio.h>
+#include <WiFi.h>
+#include <WiFiManager.h>
 #include <DHT20.h>
 #include <LovyanGFX.hpp>
 #include <lgfx/v1/platforms/esp32s3/Bus_RGB.hpp>
@@ -113,6 +115,8 @@ constexpr int I2S_LRC  = 18;
 
 // Peripherals
 Audio audio;
+WiFiManager wifi_manager;
+constexpr const char *WIFI_SETUP_SSID = "CrowPanel-Setup";
 DHT20 dht20(&Wire1);
 SemaphoreHandle_t audio_mutex = nullptr;
 TaskHandle_t audio_task_handle = nullptr;
@@ -136,6 +140,37 @@ lv_obj_t *lbl_track_folder  = nullptr;
 lv_obj_t *lbl_status        = nullptr;
 lv_obj_t *lbl_time          = nullptr;
 lv_obj_t *lbl_volume        = nullptr;
+lv_obj_t *lbl_wifi_status   = nullptr;
+lv_obj_t *lbl_wifi_setup    = nullptr;
+
+void update_wifi_status()
+{
+    if (!lbl_wifi_status) return;
+    const bool portal_active = wifi_manager.getConfigPortalActive();
+    lv_label_set_text(lbl_wifi_setup, portal_active ? "Close Setup" : "Wi-Fi Setup");
+    if (portal_active) {
+        lv_label_set_text_fmt(lbl_wifi_status, LV_SYMBOL_WIFI " Join %s\nOpen http://%s",
+                              WIFI_SETUP_SSID, WiFi.softAPIP().toString().c_str());
+        lv_obj_set_style_text_color(lbl_wifi_status, lv_color_hex(0xF59E0B), LV_PART_MAIN);
+    } else if (WiFi.status() == WL_CONNECTED) {
+        lv_label_set_text_fmt(lbl_wifi_status, LV_SYMBOL_WIFI " %s\nIP: %s",
+                              WiFi.SSID().c_str(), WiFi.localIP().toString().c_str());
+        lv_obj_set_style_text_color(lbl_wifi_status, lv_color_hex(0x10B981), LV_PART_MAIN);
+    } else {
+        lv_label_set_text(lbl_wifi_status, LV_SYMBOL_WIFI " Wi-Fi disconnected\nTap Wi-Fi Setup to connect");
+        lv_obj_set_style_text_color(lbl_wifi_status, lv_color_hex(0x94A3B8), LV_PART_MAIN);
+    }
+}
+
+void toggle_wifi_setup()
+{
+    if (wifi_manager.getConfigPortalActive()) {
+        wifi_manager.stopConfigPortal();
+    } else {
+        wifi_manager.startConfigPortal(WIFI_SETUP_SSID);
+    }
+    update_wifi_status();
+}
 lv_obj_t *bar_progress      = nullptr;
 lv_obj_t *btn_play_pause    = nullptr;
 lv_obj_t *lbl_play_pause    = nullptr;
@@ -620,6 +655,25 @@ void create_player_ui()
         try_mount_sd();
     }, LV_EVENT_CLICKED, NULL);
 
+    lbl_wifi_status = lv_label_create(scr);
+    lv_obj_set_width(lbl_wifi_status, 440);
+    lv_label_set_long_mode(lbl_wifi_status, LV_LABEL_LONG_DOT);
+    lv_obj_align(lbl_wifi_status, LV_ALIGN_BOTTOM_LEFT, 30, -5);
+    lv_label_set_text(lbl_wifi_status, LV_SYMBOL_WIFI " Connecting...");
+    lv_obj_set_style_text_color(lbl_wifi_status, lv_color_hex(0xF59E0B), LV_PART_MAIN);
+
+    lv_obj_t *btn_wifi = lv_button_create(scr);
+    lv_obj_set_size(btn_wifi, 140, 36);
+    lv_obj_align(btn_wifi, LV_ALIGN_BOTTOM_RIGHT, -175, -10);
+    lv_obj_set_style_bg_color(btn_wifi, lv_color_hex(0x2563EB), LV_PART_MAIN);
+    lv_obj_set_style_radius(btn_wifi, 8, LV_PART_MAIN);
+    lbl_wifi_setup = lv_label_create(btn_wifi);
+    lv_label_set_text(lbl_wifi_setup, "Wi-Fi Setup");
+    lv_obj_center(lbl_wifi_setup);
+    lv_obj_add_event_cb(btn_wifi, [](lv_event_t *e) {
+        toggle_wifi_setup();
+    }, LV_EVENT_CLICKED, NULL);
+
     // --- File Browser Modal (Hidden by default) ---
     modal_browser = lv_obj_create(scr);
     lv_obj_set_size(modal_browser, 760, 440);
@@ -762,6 +816,18 @@ void setup()
     // Mount SD Card
     try_mount_sd();
 
+    // Reuse saved credentials; keep the configuration portal nonblocking.
+    WiFi.mode(WIFI_STA);
+    WiFi.setAutoReconnect(true);
+    wifi_manager.setConfigPortalBlocking(false);
+    wifi_manager.setConnectTimeout(10);
+    wifi_manager.setSaveConnectTimeout(10);
+    wifi_manager.setConfigPortalTimeout(180);
+    wifi_manager.setDebugOutput(false);
+    lv_timer_handler();
+    wifi_manager.autoConnect(WIFI_SETUP_SSID);
+    update_wifi_status();
+
     Serial.println("MP3 Player initialization complete!");
 }
 
@@ -770,6 +836,7 @@ void setup()
  *--------------------------------------------------------------*/
 void loop()
 {
+    wifi_manager.process();
     static uint32_t last_playback_update = 0;
     const uint32_t now = millis();
 
@@ -797,6 +864,7 @@ void loop()
             }
         }
         update_ui_state();
+        update_wifi_status();
     }
 
     lv_timer_handler();
