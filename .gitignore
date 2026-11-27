@@ -20,3 +20,12 @@ poky/
 *.swp
 *~
 .oe-build-env-*
+
+# Do not commit audio library files. Provide them locally via MUSIC_SRC_DIR
+# (see README: Adding Your Own Music).
+*.flac
+*.mp3
+*.wav
+*.ogg
+*.m4a
+yocto/meta-pi-agent/recipes-media/music/files/

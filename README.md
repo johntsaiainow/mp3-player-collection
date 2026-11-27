@@ -554,6 +554,23 @@ IMAGE_INSTALL:append = " \
 
 ---
 
+# 🎶 Adding Your Own Music
+
+This repository does **not** ship copyrighted audio. The optional `my-music` Yocto recipe installs files from a local directory you provide, or skips packing music if that directory is unset.
+
+1. In `conf/local.conf`, point `MUSIC_SRC_DIR` at a folder of your own `.flac`, `.mp3`, or `.wav` files, and include the package in the image:
+
+```bitbake
+MUSIC_SRC_DIR = "/home/you/Music/my-album"
+IMAGE_INSTALL:append = " my-music"
+```
+
+2. If `MUSIC_SRC_DIR` is unset or empty, `my-music` installs an empty `/root/Music` directory and the rest of the image still builds.
+
+3. Do not commit audio files. `*.flac`, `*.mp3`, `*.wav`, `*.ogg`, and `*.m4a` are listed in `.gitignore`.
+
+---
+
 # 🔊 ALSA Configuration
 
 The production image should route the default ALSA device to the AIY Voice HAT.

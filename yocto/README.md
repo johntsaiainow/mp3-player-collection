@@ -685,6 +685,18 @@ The IPC boundary intentionally keeps the audio appliance independent from the AI
 
 # 16. Building the Yocto Image
 
+## Adding Your Own Music
+
+Audio files are not stored in this repository. To include a personal library in the image, set `MUSIC_SRC_DIR` in `conf/local.conf` to a local directory of `.flac`, `.mp3`, or `.wav` files and add `my-music` to `IMAGE_INSTALL`:
+
+```bitbake
+MUSIC_SRC_DIR = "/home/you/Music/my-album"
+IMAGE_INSTALL:append = " my-music"
+```
+
+If `MUSIC_SRC_DIR` is unset or empty, the recipe installs an empty `/root/Music` directory and the rest of the image still builds.
+
+
 ## Clone Yocto Dependencies
 
 ```bash
