@@ -4,7 +4,7 @@
 
 This repository collects hardware documentation, reference firmware, examples, and development resources for building an MP3 player interface on the CrowPanel platform. It provides a starting point for experimenting with embedded audio playback and graphical interfaces using the ESP32-S3.
 
-> **Project status:** The repository currently includes CrowPanel board support materials and factory examples. The MP3 playback pipeline, storage interface, audio hardware, and player controls should be documented once their implementation is confirmed.
+> The Arduino firmware for the original 7-inch CrowPanel uses the Winamp800x480 skin and scans microSD folders for MP3, WAV, and FLAC files. See the [firmware setup and USB serial commands](CrowPanelMusicPlayer/README.md).
 
 ![7-inch CrowPanel ESP32 display](7.0_hmi_esp32_display.png)
 
