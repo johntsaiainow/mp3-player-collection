@@ -1,6 +1,37 @@
-[English](README.md) | 繁體中文
+<p align="center"><img src="docs/branding/banner.svg" alt="MP3 Player Collection — Music Across Machines" width="100%"></p>
 
-# MP3 Player Collection｜MP3 播放器作品集
+<p align="center"><strong>跨越不同硬體，讓音樂持續播放。</strong></p>
+
+<p align="center">
+  <img alt="Platforms: Raspberry Pi and ESP32-S3" src="https://img.shields.io/badge/platforms-Raspberry_Pi_%7C_ESP32--S3-27647d">
+  <img alt="Four player projects" src="https://img.shields.io/badge/projects-4-c3a06b">
+  <img alt="Interfaces: Qt, TUI and LVGL" src="https://img.shields.io/badge/interfaces-Qt_%7C_TUI_%7C_LVGL-408d93">
+  <img alt="Repository visibility: private" src="https://img.shields.io/badge/visibility-private-475569">
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="#收錄專案一覽">專案總覽</a> ·
+  <a href="#平台取向的比較">平台比較</a> ·
+  <a href="README.md">English documentation</a>
+</p>
+
+---
+
+## 四種播放器，兩個硬體家族
+
+<table>
+<tr>
+<td align="center" width="25%"><a href="pi-agent-mp3-player/"><img src="docs/branding/pi-agent-mp3-player.svg" width="125" alt="Pi Agent MP3 Player badge"></a><br><strong>Pi Agent MP3</strong><br><small>Qt / Agent</small></td>
+<td align="center" width="25%"><a href="pi-player/"><img src="docs/branding/pi-player.svg" width="125" alt="Pi Player badge"></a><br><strong>Pi Player</strong><br><small>Linux / mpv</small></td>
+<td align="center" width="25%"><a href="CrowPanel-MP3-Player/"><img src="docs/branding/CrowPanel-MP3-Player.svg" width="125" alt="CrowPanel MP3 badge"></a><br><strong>CrowPanel</strong><br><small>ESP32 / LVGL 9</small></td>
+<td align="center" width="25%"><a href="WinAmp-7Inch-LVGL/"><img src="docs/branding/WinAmp-7Inch-LVGL.svg" width="125" alt="WinAmp 7 Inch badge"></a><br><strong>WinAmp 7″</strong><br><small>ESP32 / LVGL 8</small></td>
+</tr>
+</table>
+
+**原始專案的歷史與檔案保持不變。** 本頁展示四個工程方向，實際功能及開發狀態以以下技術文件為準。
+
+---
 
 這個 repository 把 `johntsaiainow` 底下與 MP3／音樂播放器有關的專案集中在一起。每個專案放在各自的子資料夾，**完整保留原本的 git 歷史**（以 `git subtree add` 合併，未 squash），所有檔案原封不動（每個子資料夾的 git tree hash 與原 repo 完全一致）。
 
