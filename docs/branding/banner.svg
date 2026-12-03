@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="title desc">
+<title id="title">MP3 Player Collection — Music Across Machines</title>
+<desc id="desc">Midnight-blue engineering portfolio banner with gold waveform, cyan music disk, Raspberry Pi terminal, touchscreen and audio player pictograms.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071526"/><stop offset=".55" stop-color="#12334c"/><stop offset="1" stop-color="#081729"/></linearGradient><linearGradient id="gold"><stop stop-color="#ffe5b6"/><stop offset="1" stop-color="#c49b65"/></linearGradient><linearGradient id="aqua"><stop stop-color="#96e6dc"/><stop offset="1" stop-color="#4b9fcd"/></linearGradient><radialGradient id="halo"><stop stop-color="#449dcd" stop-opacity=".29"/><stop offset="1" stop-color="#449dcd" stop-opacity="0"/></radialGradient></defs>
+<rect width="1280" height="400" fill="url(#bg)"/>
+<circle cx="218" cy="205" r="220" fill="url(#halo)"/>
+<g fill="none" stroke="#78bccc" stroke-width="1.2" opacity=".2"><path d="M0 78H100L152 129H330M0 332H100L158 275H339M1280 78H1160L1120 121H1030M1280 333H1180L1131 286H1040"/><circle cx="152" cy="129" r="5"/><circle cx="158" cy="275" r="5"/></g>
+<g transform="translate(84 53)">
+<rect x="0" y="0" width="291" height="294" rx="53" fill="#122d43" stroke="url(#gold)" stroke-width="4"/>
+<circle cx="144" cy="146" r="104" fill="#081d2e" stroke="url(#aqua)" stroke-width="7"/>
+<circle cx="144" cy="146" r="69" fill="none" stroke="#5db5bb" stroke-width="3" opacity=".75"/>
+<circle cx="144" cy="146" r="19" fill="url(#gold)"/>
+<g stroke="#80ddcf" fill="none" stroke-width="4" stroke-linecap="round"><path d="M43 126V166 M57 106V183 M72 130V160 M216 129V163 M231 108V185 M246 126V168"/></g>
+<path d="M159 93V177Q159 193 142 197Q120 201 120 185Q121 173 139 171Q148 171 159 178V112L196 104V171Q196 188 180 193Q158 199 158 182Q159 170 178 169Q188 167 196 174V93Z" fill="url(#gold)"/>
+</g>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="440" y="112" font-size="55" font-weight="bold" fill="#f3dbb0">MP3 Player Collection</text>
+<text x="444" y="162" font-size="29" fill="#e1ecef" font-weight="bold">Music Across Machines.</text>
+<path d="M444 189H1160" stroke="#cba46b" stroke-width="2"/>
+<text x="444" y="234" font-size="21" fill="#80ddd8">RASPBERRY PI  ·  YOCTO  ·  ESP32-S3  ·  LVGL</text>
+<text x="444" y="273" font-size="19" fill="#b9cfd9">Four players. Two platform families. One engineering collection.</text>
+<text x="444" y="326" font-size="17" fill="#d0ad78">Embedded audio  /  Terminal  /  Touchscreen  /  Retro UI</text>
+</g>
+</svg>
