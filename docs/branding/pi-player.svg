@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="pi-player badge">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#09182c"/><stop offset="1" stop-color="#1b4054"/></linearGradient><linearGradient id="acc"><stop stop-color="#7bc6a6"/><stop offset="1" stop-color="#85e5e0"/></linearGradient></defs>
+<rect width="512" height="512" rx="95" fill="url(#bg)"/><rect x="17" y="17" width="478" height="478" rx="87" fill="none" stroke="#7bc6a6" stroke-width="7"/>
+<rect x="82" y="114" width="348" height="258" rx="32" fill="#092134" stroke="url(#acc)" stroke-width="12"/><path d="M127 180 L185 227 L127 274 M211 285 H319" fill="none" stroke="#e9c78d" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="256" y="452" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" font-size="24" fill="#f2dcae" text-anchor="middle">PI TUI</text>
+</svg>
