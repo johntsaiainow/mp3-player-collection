@@ -1,6 +1,37 @@
-English | [繁體中文](README_TW.md)
+<p align="center"><img src="docs/branding/banner.svg" alt="MP3 Player Collection — Music Across Machines" width="100%"></p>
 
-# MP3 Player Collection
+<p align="center"><strong>Music Across Machines.</strong></p>
+
+<p align="center">
+  <img alt="Platforms: Raspberry Pi and ESP32-S3" src="https://img.shields.io/badge/platforms-Raspberry_Pi_%7C_ESP32--S3-27647d">
+  <img alt="Four player projects" src="https://img.shields.io/badge/projects-4-c3a06b">
+  <img alt="Interfaces: Qt, TUI and LVGL" src="https://img.shields.io/badge/interfaces-Qt_%7C_TUI_%7C_LVGL-408d93">
+  <img alt="Repository visibility: private" src="https://img.shields.io/badge/visibility-private-475569">
+</p>
+
+<p align="center">
+  <a href="README_TW.md">繁體中文</a> ·
+  <a href="#projects-at-a-glance">Project Overview</a> ·
+  <a href="#platform-approaches">Platform Comparison</a> ·
+  <a href="README_TW.md">繁體中文說明</a>
+</p>
+
+---
+
+## Four Players, Two Platform Families
+
+<table>
+<tr>
+<td align="center" width="25%"><a href="pi-agent-mp3-player/"><img src="docs/branding/pi-agent-mp3-player.svg" width="125" alt="Pi Agent MP3 Player badge"></a><br><strong>Pi Agent MP3</strong><br><small>Qt / Agent</small></td>
+<td align="center" width="25%"><a href="pi-player/"><img src="docs/branding/pi-player.svg" width="125" alt="Pi Player badge"></a><br><strong>Pi Player</strong><br><small>Linux / mpv</small></td>
+<td align="center" width="25%"><a href="CrowPanel-MP3-Player/"><img src="docs/branding/CrowPanel-MP3-Player.svg" width="125" alt="CrowPanel MP3 badge"></a><br><strong>CrowPanel</strong><br><small>ESP32 / LVGL 9</small></td>
+<td align="center" width="25%"><a href="WinAmp-7Inch-LVGL/"><img src="docs/branding/WinAmp-7Inch-LVGL.svg" width="125" alt="WinAmp 7 Inch badge"></a><br><strong>WinAmp 7″</strong><br><small>ESP32 / LVGL 8</small></td>
+</tr>
+</table>
+
+**Original project history and source trees remain untouched.** The badges are a visual guide; development status and hardware claims are documented below.
+
+---
 
 This repository consolidates John Tsai's MP3 / music-player projects into one place. Each project lives in its own subfolder with its **full original git history preserved** (merged via `git subtree add`, no squash). File contents are unchanged: each subfolder's git tree hash matches the original repository. The four projects span two platform families: Raspberry Pi + Yocto (2 projects) and ESP32-S3 CrowPanel touchscreen (2 projects).
 
